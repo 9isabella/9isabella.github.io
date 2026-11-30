@@ -590,3 +590,133 @@ button:focus-visible {
     margin-top: 0;
   }
 }
+
+/* ==========================================================================
+   Password popup (case studies)
+   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.password-dialog {
+  width: min(100% - 2 * var(--page-margin), 30rem);
+  padding: 0;
+  border: 0;
+  background: var(--gradient-card), var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+}
+.password-dialog::backdrop {
+  background: rgba(251, 251, 251, 0.6); /* --color-bg at 60% */
+  backdrop-filter: blur(6px);
+}
+.password-dialog[open] {
+  animation: dialog-in 200ms ease;
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.password-dialog__form {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+}
+@media (min-width: 48rem) {
+  .password-dialog__form { padding: var(--space-7) var(--space-6) var(--space-6); }
+}
+
+.password-dialog__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.password-dialog__close svg { display: block; }
+
+.password-dialog__text {
+  margin-top: var(--space-3);
+}
+
+.password-dialog__input {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-5);
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-text);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  transition: border-color var(--transition);
+}
+.password-dialog__input::placeholder {
+  color: var(--color-text);
+  opacity: 0.4;
+}
+.password-dialog__input:focus {
+  outline: none;
+  border-bottom: var(--rule-weight) solid var(--color-accent);
+  margin-bottom: -3px; /* keep layout steady as the border thickens */
+}
+.password-dialog__input[aria-invalid="true"] {
+  border-bottom-color: var(--color-accent);
+}
+
+.password-dialog__error {
+  min-height: 1.45em;
+  margin-top: var(--space-2);
+  font-size: 1rem;
+  color: var(--color-accent);
+}
+.password-dialog__form.is-shaking {
+  animation: shake 300ms ease;
+}
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+.password-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.password-dialog__submit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font: inherit;
+  cursor: pointer;
+}
+.password-dialog__submit:hover .text-link__arrow,
+.password-dialog__submit:focus-visible .text-link__arrow {
+  transform: translateX(4px);
+}
+
+.password-dialog__help {
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+.password-dialog__help:hover { color: var(--color-accent); }

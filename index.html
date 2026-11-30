@@ -65,7 +65,7 @@
           <div class="project__body">
             <p class="project__meta">Flux Marine <span aria-hidden="true">|</span> 2025</p>
             <h3 class="project__title">Reimagining the onboard and mobile experience for electric boating</h3>
-            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+            <a class="text-link project__link" href="work/flux-onboard.html" data-protected>Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -76,7 +76,7 @@
           <div class="project__body">
             <p class="project__meta">Flux Marine <span aria-hidden="true">|</span> 2025</p>
             <h3 class="project__title">Defining brand identity and building a new website</h3>
-            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+            <a class="text-link project__link" href="work/flux-website.html" data-protected>Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -87,7 +87,7 @@
           <div class="project__body">
             <p class="project__meta">FulLife Nutrition <span aria-hidden="true">|</span> 2023</p>
             <h3 class="project__title">Conducting market research for an early-stage health beverage</h3>
-            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+            <a class="text-link project__link" href="work/fullife.html" data-protected>Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -98,7 +98,7 @@
           <div class="project__body">
             <p class="project__meta">Bevi <span aria-hidden="true">|</span> 2022</p>
             <h3 class="project__title">Reduced offline machines by 55% through cross-platform improvements</h3>
-            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+            <a class="text-link project__link" href="work/bevi.html" data-protected>Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -131,5 +131,26 @@
       <p class="site-footer__copy">©2026 All rights reserved</p>
     </div>
   </footer>
+
+  <!-- Password popup for case studies (opened by js/main.js) -->
+  <dialog class="password-dialog" id="password-dialog" aria-labelledby="password-title">
+    <form class="password-dialog__form" method="dialog" novalidate>
+      <button class="password-dialog__close" type="button" aria-label="Close" data-close>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z" fill="currentColor"/></svg>
+      </button>
+
+      <h2 class="section-title" id="password-title">Password Protected</h2>
+      <p class="password-dialog__text">Enter the password to view this case study.</p>
+
+      <label class="visually-hidden" for="password-input">Password</label>
+      <input class="password-dialog__input" id="password-input" type="password" placeholder="Password" autocomplete="current-password" required aria-describedby="password-error">
+      <p class="password-dialog__error" id="password-error" aria-live="polite"></p>
+
+      <div class="password-dialog__actions">
+        <button class="password-dialog__submit" type="submit">Continue <span class="text-link__arrow" aria-hidden="true">→</span></button>
+        <a class="password-dialog__help" href="mailto:isalombino@gmail.com?subject=Portfolio%20password">Need the password?</a>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
