@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isabella Lombino — Product Designer</title>
+  <meta name="description" content="Isabella Lombino is a product designer working at the intersection of physical and digital, human and technology.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__name" href="./">Isabella Lombino</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="menu-toggle__open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="currentColor"/></svg>
+        <svg class="menu-toggle__close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z" fill="currentColor"/></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero container grid" aria-labelledby="hero-title">
+      <h1 class="hero__title" id="hero-title">Isabella<br>Lombino</h1>
+
+      <div class="collage collage--hero">
+        <img class="collage__img collage__img--back" src="images/rocks.jpg" alt="" width="1050" height="1400">
+        <img class="collage__img collage__img--front" src="images/isabella-hiking.jpg" alt="Isabella hiking along a mountain ridge" width="1800" height="1355">
+      </div>
+
+      <hr class="accent-rule hero__rule">
+      <p class="hero__role">Product Designer</p>
+      <p class="hero__tagline">At the intersection of physical and digital, human and technology, I make complex problems feel simple.</p>
+    </section>
+
+    <!-- Selected work -->
+    <section class="work container" id="work" aria-labelledby="work-title">
+      <hr class="accent-rule accent-rule--short">
+      <h2 class="section-title work__title" id="work-title">Selected Work</h2>
+
+      <div class="work__list">
+        <article class="project">
+          <div class="project__media">
+            <img src="images/flux-connected-technology.webp" alt="Flux Marine mobile app and onboard Garmin display showing speed, charge and range" width="848" height="872">
+          </div>
+          <div class="project__body">
+            <p class="project__meta">Flux Marine <span aria-hidden="true">|</span> 2025</p>
+            <h3 class="project__title">Reimagining the onboard and mobile experience for electric boating</h3>
+            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="project project--reverse">
+          <div class="project__media project__media--fill">
+            <img src="images/flux-website.png" alt="Flux Marine website showing electric boats on the water and the Flux outboard motor" width="544" height="616" loading="lazy">
+          </div>
+          <div class="project__body">
+            <p class="project__meta">Flux Marine <span aria-hidden="true">|</span> 2025</p>
+            <h3 class="project__title">Defining brand identity and building a new website</h3>
+            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project__media">
+            <img src="images/fullife-smoothie.png" alt="Three FulLife smoothie bottles with ginger, strawberry and peach" width="1000" height="1000" loading="lazy">
+          </div>
+          <div class="project__body">
+            <p class="project__meta">FulLife Nutrition <span aria-hidden="true">|</span> 2023</p>
+            <h3 class="project__title">Conducting market research for an early-stage health beverage</h3>
+            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="project project--reverse">
+          <div class="project__media project__media--bottom">
+            <img src="images/bevi-machine.png" alt="Bevi smart water dispenser with its touchscreen flavor menu" width="510" height="643" loading="lazy">
+          </div>
+          <div class="project__body">
+            <p class="project__meta">Bevi <span aria-hidden="true">|</span> 2022</p>
+            <h3 class="project__title">Reduced offline machines by 55% through cross-platform improvements</h3>
+            <a class="text-link project__link" href="#">Explore case study <span class="text-link__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About / CTA -->
+    <section class="cta container grid" id="about" aria-labelledby="cta-title">
+      <hr class="accent-rule accent-rule--short cta__rule">
+
+      <div class="collage collage--cta">
+        <img class="collage__img collage__img--back" src="images/waterfall.jpg" alt="" width="1400" height="1050" loading="lazy">
+        <img class="collage__img collage__img--front" src="images/isabella-at-work.jpg" alt="Isabella pointing out a design on screen to a colleague" width="1600" height="899" loading="lazy">
+      </div>
+
+      <div class="cta__body">
+        <h2 class="section-title cta__title" id="cta-title">Let’s make something useful.</h2>
+        <p>I’m a Product Designer with a background in Human Factors Engineering and experience designing digital and physical products at startups. I’m especially drawn to complex problems, mission-driven companies, and products that bring technology into the real world.</p>
+        <a class="text-link" href="#contact">Get in touch <span class="text-link__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container site-footer__inner">
+      <p class="site-footer__name">Isabella Lombino <span aria-hidden="true">&nbsp;|&nbsp;</span> Product Designer</p>
+      <ul class="site-footer__links">
+        <li><a href="https://www.linkedin.com/in/isabella-lombino/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:isalombino@gmail.com">Email</a></li>
+      </ul>
+      <p class="site-footer__copy">©2026 All rights reserved</p>
+    </div>
+  </footer>
+</body>
+</html>

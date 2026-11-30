@@ -1,0 +1,592 @@
+/* ==========================================================================
+   Design tokens — see CLAUDE.md for the style guide
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-bg: #FBFBFB;
+  --color-text: #000000;
+  --color-accent: #4961FF;
+  --gradient-start: #F6F6F6;
+  --gradient-end: #F6F6FF;
+  --gradient-card: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+
+  /* Fonts */
+  --font-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-regular: 400;
+
+  /* Type scale (mobile → desktop) */
+  --fs-xl: clamp(3rem, 2.2rem + 3.8vw, 5rem);            /* 48 → 80px */
+  --fs-heading: clamp(1.75rem, 1.65rem + 0.5vw, 2rem);    /* 28 → 32px  */
+  --fs-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18 → 20px  */
+  --lh-xl: 1.2;
+  --lh-heading: 1.25;
+  --lh-body: 1.45;
+
+  /* Spacing scale (8px base) */
+  --space-1: 0.25rem;  /*   4px */
+  --space-2: 0.5rem;   /*   8px */
+  --space-3: 1rem;     /*  16px */
+  --space-4: 1.5rem;   /*  24px */
+  --space-5: 2rem;     /*  32px */
+  --space-6: 3rem;     /*  48px */
+  --space-7: 4rem;     /*  64px */
+  --space-8: 6rem;     /*  96px */
+  --space-9: 8rem;     /* 128px */
+  --space-10: 10rem;   /* 160px */
+
+  /* Layout */
+  --container-max: 90rem;                              /* 1440px */
+  --page-margin: clamp(1.5rem, 4vw, 3.75rem);          /* 24 → 60px */
+  --grid-columns: 12;
+  --grid-gap: var(--space-4);
+  --header-height: clamp(4rem, 3.25rem + 2.2vw, 5rem); /* 64 → 80px */
+  --section-gap: clamp(var(--space-8), 10vw, var(--space-10));
+  --card-padding: clamp(var(--space-4), 4vw, 3.625rem); /* 24 → 58px */
+  --rule-weight: 4px;
+  --project-img-max: clamp(18rem, 10rem + 16vw, 28rem);      /* card image height cap: 288 → 448px */
+  --project-img-max-fill: clamp(18rem, 10rem + 18vw, 30rem); /* website screenshot: 288 → 480px */
+
+  /* Effects */
+  --shadow-header: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --transition: 200ms ease;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-weight: var(--font-weight-regular);
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--page-margin);
+  top: -100%;
+  z-index: 100;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.skip-link:focus { top: var(--space-2); }
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+
+/* ==========================================================================
+   Shared components
+   ========================================================================== */
+.accent-rule {
+  height: var(--rule-weight);
+  margin: 0;
+  border: 0;
+  border-radius: var(--rule-weight);
+  background: var(--color-accent);
+}
+
+/* Short rule that opens a section (Selected Work, Let's make something useful) */
+.accent-rule--short {
+  width: 6.875rem;  /* 110px */
+}
+@media (min-width: 48rem) {
+  .accent-rule--short { width: 12.8rem; } /* 205px */
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  color: var(--color-accent);
+}
+.text-link__arrow {
+  transition: transform var(--transition);
+}
+.text-link:hover .text-link__arrow,
+.text-link:focus-visible .text-link__arrow {
+  transform: translateX(4px);
+}
+
+/* Overlapping photo collage. Child positions are set per-variant with
+   custom properties so the same structure works for hero + CTA. */
+.collage {
+  position: relative;
+  aspect-ratio: var(--collage-ratio);
+}
+.collage__img {
+  position: absolute;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.collage__img--back {
+  left: var(--back-x); top: var(--back-y);
+  width: var(--back-w); height: var(--back-h);
+}
+.collage__img--front {
+  left: var(--front-x); top: var(--front-y);
+  width: var(--front-w); height: var(--front-h);
+  object-position: var(--front-pos, center);
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0);
+  transition: box-shadow var(--transition);
+}
+
+/* Shadow only appears once the page has scrolled (class set in main.js) */
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-header);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.site-nav__list {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.site-nav a,
+.site-footer a {
+  transition: color var(--transition);
+}
+.site-nav a:hover,
+.site-footer a:hover {
+  color: var(--color-accent);
+}
+
+.menu-toggle {
+  display: none;
+  padding: var(--space-2);
+  margin-right: calc(-1 * var(--space-2));
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.menu-toggle svg { display: block; }
+.menu-toggle__close { display: none !important; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__open { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__close { display: block !important; }
+
+/* Mobile navigation */
+@media (max-width: 47.99rem) {
+  .js .menu-toggle { display: block; }
+
+  .js .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    box-shadow: var(--shadow-header);
+    padding: var(--space-2) var(--page-margin) var(--space-4);
+    display: none;
+  }
+  .js .site-nav.is-open { display: block; }
+
+  .js .site-nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+  .js .site-nav__list a {
+    display: block;
+    padding: var(--space-3) 0;
+  }
+
+  /* Without JS, keep the nav visible inline */
+  .site-nav__list { gap: var(--space-3); }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  padding-top: var(--space-6);
+  grid-template-areas:
+    "title  title  title  title  title  title  title  title  title  title  title  title"
+    "rule   rule   rule   rule   rule   rule   rule   rule   rule   rule   rule   rule"
+    "role   role   role   role   role   role   role   role   role   role   role   role"
+    "media  media  media  media  media  media  media  media  media  media  media  media"
+    "tag    tag    tag    tag    tag    tag    tag    tag    tag    tag    tag    tag";
+}
+
+.hero__title {
+  grid-area: title;
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+
+.hero__rule {
+  grid-area: rule;
+  margin-top: var(--space-4);
+}
+
+.hero__role {
+  grid-area: role;
+  margin-top: var(--space-4);
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.collage--hero {
+  grid-area: media;
+  margin-top: var(--space-6);
+  --collage-ratio: 643 / 356;
+  --back-x: 0;     --back-y: 31.5%;  --back-w: 65.2%;  --back-h: 68.5%;
+  --front-x: 10.3%; --front-y: 0;    --front-w: 89.7%; --front-h: 93.3%;
+  --front-pos: 50% 70%;
+}
+
+.hero__tagline {
+  grid-area: tag;
+  margin-top: var(--space-6);
+  max-width: 30rem;
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-top: var(--space-6);
+    grid-template-areas:
+      "title title title title title title title media media media media media"
+      "rule  rule  rule  rule  rule  rule  rule  rule  .     .     .     .    "
+      "role  role  role  role  role  role  .     tag   tag   tag   tag   tag  ";
+    align-items: end;
+    /* Hero fills the first screen so Selected Work starts cleanly below the fold */
+    min-height: calc(100svh - var(--header-height));
+    align-content: center;
+    padding-bottom: var(--space-6);
+  }
+
+  /* Photography breaks out of the grid to the right edge */
+  .collage--hero {
+    margin-top: 0;
+    margin-right: calc(-1 * var(--page-margin));
+    margin-left: calc(-1 * var(--space-7));
+  }
+
+  .hero__rule { margin-top: var(--space-5); }
+
+  .hero__role,
+  .hero__tagline {
+    align-self: start;
+    margin-top: var(--space-5);
+  }
+
+  .hero__tagline {
+    max-width: none;
+    text-align: right;
+  }
+}
+
+/* ==========================================================================
+   Selected work
+   ========================================================================== */
+.work {
+  margin-top: var(--section-gap);
+}
+@media (min-width: 48rem) {
+  /* Hero already fills the screen, so less gap is needed */
+  .work { margin-top: var(--space-6); }
+}
+
+.work__title {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.work__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.project {
+  position: relative;
+  display: grid;
+  background: var(--gradient-card);
+  overflow: hidden;
+}
+
+.project__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--card-padding) var(--card-padding) 0;
+}
+.project__media img {
+  width: auto;
+  max-width: 85%;
+  max-height: var(--project-img-max);
+  transition: transform 400ms ease;
+}
+
+.project__body {
+  padding: var(--space-4) var(--card-padding) var(--card-padding);
+}
+
+.project__meta {
+  font-size: var(--fs-body);
+}
+.project__meta span {
+  margin-inline: 0.35em;
+}
+
+.project__title {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-heading);
+  line-height: var(--lh-heading);
+  max-width: 18em;
+}
+
+.project__link {
+  margin-top: var(--space-3);
+}
+
+/* Whole card is clickable via the case-study link */
+.project__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.project:hover .project__media img {
+  transform: scale(1.02);
+}
+.project:hover .text-link__arrow {
+  transform: translateX(4px);
+}
+
+/* Bevi machine sits on the bottom edge of the card */
+.project__media--bottom { align-items: flex-end; }
+
+@media (min-width: 56rem) {
+  .project {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "media body";
+    min-height: clamp(32rem, 40vw, 37.5rem); /* 512 → 600px */
+  }
+  .project--reverse {
+    grid-template-areas: "body media";
+  }
+
+  .project__media {
+    grid-area: media;
+    padding: var(--card-padding);
+  }
+  /* Website screenshot is a flat rectangle, so it can be a little larger */
+  .project__media--fill img {
+    max-height: var(--project-img-max-fill);
+  }
+  /* Bevi machine fills the card height and sits on the bottom edge */
+  .project__media--bottom {
+    padding-bottom: 0;
+  }
+  .project__media--bottom img {
+    max-height: 100%;
+    max-width: 100%;
+  }
+
+  .project__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--card-padding);
+    padding-left: var(--space-4);
+  }
+  .project--reverse .project__body {
+    padding-left: var(--card-padding);
+    padding-right: var(--space-4);
+  }
+
+  .project__link {
+    margin-top: var(--space-7);
+  }
+}
+
+/* ==========================================================================
+   About / CTA
+   ========================================================================== */
+.cta {
+  margin-top: var(--section-gap);
+  grid-template-areas:
+    "rule  rule  rule  rule  rule  rule  rule  rule  rule  rule  rule  rule"
+    "media media media media media media media media media media media media"
+    "body  body  body  body  body  body  body  body  body  body  body  body";
+}
+
+.cta__rule {
+  grid-area: rule;
+}
+
+.collage--cta {
+  grid-area: media;
+  margin-top: var(--space-6);
+  --collage-ratio: 216 / 160;
+  --back-x: 56%;  --back-y: 0;    --back-w: 44%;  --back-h: 72%;
+  --front-x: 0;   --front-y: 36%; --front-w: 72%; --front-h: 64%;
+}
+
+.cta__body {
+  grid-area: body;
+  margin-top: var(--space-6);
+  max-width: 38rem;
+}
+
+.cta__title {
+  margin-bottom: var(--space-4);
+}
+
+.cta__body .text-link {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .cta {
+    grid-template-areas:
+      "rule  rule  rule  rule  rule  rule  media media media media media media"
+      "body  body  body  body  body  body  media media media media media media";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .cta__body {
+    margin-top: var(--space-8);
+  }
+
+  .collage--cta {
+    margin-top: 0;
+    margin-left: var(--space-7);
+    margin-right: calc(-1 * var(--page-margin) / 2);
+    --collage-ratio: 618 / 394;
+    --back-x: 53.7%; --back-y: 0;     --back-w: 46.3%; --back-h: 82.7%;
+    --front-x: 0;    --front-y: 40.1%; --front-w: 67.8%; --front-h: 59.9%;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  margin-top: var(--section-gap);
+  padding-bottom: var(--space-6);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.site-footer__copy {
+  align-self: flex-end;
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 48rem) {
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .site-footer__links {
+    flex-direction: row;
+    gap: var(--space-5);
+    margin-left: auto;
+  }
+  .site-footer__copy {
+    align-self: auto;
+    margin-top: 0;
+  }
+}

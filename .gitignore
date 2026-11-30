@@ -1,0 +1,11 @@
+# Private Figma exports — not published
+design/
+
+# Full-size original photos — site uses the optimized copies in images/
+assets/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
