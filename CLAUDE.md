@@ -68,8 +68,8 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 
 ### About page (`about.html`)
 
-- Four-photo B&W collage (`.collage--about`, images in `images/about/`) in grid columns 1–6, text (accent rule, serif `h1`, body, "Get in touch →") in columns 7–12, from 1024px up; below that the text comes first and the collage stacks below it (text is first in the HTML; `grid-row: 1` puts both side by side on desktop).
-- The frisbee photo bleeds left to the page edge (`left: -var(--page-margin)`). DOM order of the images = stacking order.
+- Desktop (1024px+): three-photo B&W collage in grid columns 1–6 (mountains top-left, pasta bottom-left, portrait layered over both — the portrait is its own grid item sharing the collage cell), text (accent rule, serif `h1`, body, link row) in columns 7–12.
+- Below 1024px: portrait as a 3:2 landscape banner at the top, then the text, then a two-photo collage (mountains + pasta overlapping). Images in `images/about/`.
 
 ### Case study pages (see `work/bevi.html`)
 

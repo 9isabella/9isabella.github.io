@@ -39,6 +39,10 @@
 
   <main id="main">
     <section class="about container grid" aria-labelledby="about-title">
+      <!-- Portrait is its own grid item: first on mobile (3:2 crop above the text),
+           layered onto the collage on desktop (see .about__portrait in styles.css). -->
+      <img class="about__portrait" src="images/about/portrait.jpg" alt="Isabella smiling in front of a flowering tree on a terrace" width="900" height="1200">
+
       <div class="about__body">
         <hr class="accent-rule accent-rule--short">
         <h1 class="section-title about__title" id="about-title">Hi, I’m Isabella.</h1>
@@ -51,13 +55,11 @@
         </div>
       </div>
 
-      <!-- Text comes first so it leads when stacked; on desktop CSS puts the collage on the left.
+      <!-- Comes after the text so it sits below it on mobile; on desktop CSS puts it on the left.
            Image DOM order = stacking order (later images sit on top). -->
       <div class="collage collage--about">
-        <img class="collage__img about__mountains" src="images/about/mountains.jpg" alt="Jagged rocky mountain peaks under a cloudy sky" width="1000" height="753">
-        <img class="collage__img about__pasta" src="images/about/pasta.jpg" alt="A tray of homemade garganelli pasta" width="480" height="640">
-        <img class="collage__img about__frisbee" src="images/about/frisbee.jpg" alt="An ultimate frisbee game, with one player throwing past a defender's high kick" width="800" height="533">
-        <img class="collage__img about__hiking" src="images/about/mud-hiking.jpg" alt="Isabella wading through a muddy, overgrown section of the Te Araroa Trail" width="750" height="1000">
+        <img class="collage__img about__mountains" src="images/about/mountains.jpg" alt="Jagged rocky mountain peaks under a cloudy sky" width="1000" height="753" loading="lazy">
+        <img class="collage__img about__pasta" src="images/about/pasta.jpg" alt="A tray of homemade garganelli pasta" width="480" height="640" loading="lazy">
       </div>
     </section>
   </main>
