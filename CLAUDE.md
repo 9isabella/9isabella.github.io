@@ -45,7 +45,7 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 ### Spacing & layout
 
 - 8px-based spacing scale: `--space-1` (4px) through `--space-10` (160px).
-- 12-column grid (`.grid`), `--grid-gap` 24px, max width `--container-max` (1440px), page margin `--page-margin` (24px mobile → 60px desktop).
+- 12-column grid (`.grid`), `--grid-gap` 24px, max width `--container-max` (1440px), page margin `--page-margin` (24px mobile → 120px desktop).
 - `--content-inset` (0 mobile → 60px desktop): extra indent used on case study pages for body content and step cards.
 - Photography is allowed to break the grid (bleed past the page margin, overlap in collages).
 - Home page photos are shown in black & white via CSS `filter: grayscale(1)`; keep the originals in color.
