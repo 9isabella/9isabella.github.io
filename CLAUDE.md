@@ -28,11 +28,14 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 | Headings   | Libre Caslon Text  | Regular | 32px           | `--fs-heading` |
 | Lead       | Jost               | Regular | 24px           | `--fs-lead`    |
 | Body       | Jost               | Regular | 20px           | `--fs-body`    |
-| Step title | Nanum Pen Script   | Regular | 60px           | `--fs-hand`    |
+| Case study title | Libre Caslon Text | Regular | 52px      | `--fs-title`   |
+| Case study heading | Libre Caslon Text | Regular | 38px    | `--fs-section` |
+| Results stat | Libre Caslon Text | Regular | 96px          | `--fs-stat`    |
+| Label (uppercase) | Jost       | Regular | 14px           | `--fs-label`   |
 | Small      | Jost               | Regular | 16px           | `--fs-small`   |
 
-- Font families: `--font-serif` (Libre Caslon Text), `--font-sans` (Jost), `--font-hand` (Nanum Pen Script — case study step headings only). Loaded from Google Fonts; only load Nanum Pen Script on pages that use it.
-- Sizes scale down fluidly on small screens via `clamp()` (XL → 48px, headings → 28px, lead → 20px, body → 18px, step title → 28px, small → 14px on mobile).
+- Font families: `--font-serif` (Libre Caslon Text), `--font-sans` (Jost). Loaded from Google Fonts. `<strong>` uses Jost 500 (`--font-weight-medium`); load that weight only on pages that use it (case studies).
+- Sizes scale down fluidly on small screens via `clamp()` (XL → 48px, headings → 28px, lead → 20px, body → 18px, small → 14px, case study title → 36px, case study heading → 28px, stat → 64px on mobile).
 
 ### Colors
 
@@ -43,6 +46,7 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 | `--color-accent`   | `#4961FF` | Links, rules, "Product Designer" tag, eyebrow labels |
 | `--color-text-muted` | `#6B6B6B` | Secondary text (footer copyright) |
 | `--color-rule`     | `#E2E2E2` | Hairline dividers (footer rule)      |
+| `--color-bevi-sky` | `#D3E4F8` | Bevi case study hero band (matches its banner) |
 | `--gradient-start` | `#F6F6F6` | Card gradient start                  |
 | `--gradient-end`   | `#F6F6FF` | Card gradient end                    |
 
@@ -52,7 +56,7 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 
 - 8px-based spacing scale: `--space-1` (4px) through `--space-10` (160px).
 - 12-column grid (`.grid`), `--grid-gap` 24px, max width `--container-max` (1440px), page margin `--page-margin` (24px mobile → 120px desktop).
-- `--content-inset` (0 mobile → 60px desktop): extra indent used on case study pages for body content and step cards.
+- `--cs-section-gap` (64px mobile → 120px desktop): space between case study sections. `--cs-section-gap-lg` (96px → 160px) goes before the major sections.
 - Photography is allowed to break the grid (bleed past the page margin, overlap in collages).
 - Home page photos are shown in black & white via CSS `filter: grayscale(1)`; keep the originals in color.
 - Breakpoints: `48rem` (768px) for hero/CTA layouts, `56rem` (896px) for side-by-side cards.
@@ -73,12 +77,18 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 
 ### Case study pages (see `work/bevi.html`)
 
-- Hero: full-bleed banner image behind the serif title + meta from 1200px up (text kept left of the product in the banner); below 1200px the image sits below the text.
-- `.eyebrow` (accent, uppercase) label + `.lead` statement for "The Problem", "Our Approach", "Our Results". Sections are unboxed and indented with `.cs-inset`; from 1200px up, lead text ends on the line at the end of grid column 9 (3/4 width). `--col-w` / `--content-w` (set on `.case-study`) give exact grid-column widths.
-- `.cs-card` + `.cs-inset-card` = gradient card spanning grid columns 2–11 (one empty column each side) from 768px up; full width on phones. Used for the problem icons (below the problem statement) and each numbered step. Icon images should be trimmed to their visible content; add `.is-tall` to a tall, narrow icon so it reads the same size as the others. Step body text indents under the title only from 1024px up.
-- Numbered steps (`.cs-step`): number in the hand-drawn ring (`images/step-circle.svg`) + `--font-hand` title; body text max ~920px.
-- Screen sequences (`.cs-screens`): 4 across on desktop, 2 on tablet, 1 on mobile; 2px black border; caption below.
-- Large UI screenshots (`.cs-feature-img`): rounded corners + soft shadow.
-- Results: unboxed; text ends at grid column 7, photo spans columns 8–12 to the page margin, vertically centred; stacks on mobile.
-- Ends with "← Back to home" (`.cs-pager`), left-aligned with the footer at the page margin. "Next project →" is commented out until more case studies exist.
+Layout reference: `design/bevi-redesign.html`. All `cs-*` classes are shared, so build new case studies from the same markup.
+
+- Content sits in the normal `.container`, aligned with the header and footer.
+- Hero (`.cs-hero`): a coloured band with meta, a serif title (`.cs-hero__title`) and tags joined by `·`, then the full-width banner image below. Each project gets a modifier class plus a colour token for its band (e.g. `.cs-hero--bevi` / `--color-bevi-sky`). On phones the banner is cropped to 2:1.
+- `.cs-summary`: a label/value grid (`.eyebrow` labels), 2 across on phones and 4 on desktop, with a hairline rule below. It is followed by a serif `.cs-callout` whose accent label reads "Result:".
+- Sections are `.cs-section`, spaced by `--cs-section-gap`. The major sections (The problem, Approach, Results) add `.cs-section--major` for more room (`--cs-section-gap-lg`, 96px → 160px).
+- `.cs-split` (The problem, Approach): an accent rule (`.cs-rule`, 120px) and a serif `.cs-heading` on the left, with the text in the right 2/3 from 896px up. Stacked on smaller screens.
+- `.cs-impacts`: problem icons (decorative, `alt=""`, visible labels), 2 across on phones and 4 from 768px. `.cs-outline` is the numbered step overview, stacked on phones and 3 across from 640px.
+- Steps: `.eyebrow.cs-step-num` ("01"), then `h2.cs-heading.cs-step-title`, then `.cs-prose` paragraphs (max 760px).
+- Screenshots use `.cs-shot` (hairline border, rounded, soft shadow) with a `.cs-caption` (small, muted).
+  - `ol.cs-screens`: sequences, 2 across up to 1024px, then 4.
+  - `figure.cs-figure`: a single large screen, capped at the text width (760px).
+- Results: rule plus heading, then `.cs-results` (a big `.cs-stat` with text and a `.cs-checklist`), with a square photo beside it from 896px up and stacked below on phones.
+- Ends with `.cs-pager` ("← Back to all work"). Its top rule plus the footer rule frame it. The "Next project" link (`.cs-pager__next`, styles ready) is commented out until more case studies exist.
 - Case study links on the home page go through the password popup (temporary soft gate).

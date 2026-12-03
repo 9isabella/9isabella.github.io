@@ -11,20 +11,24 @@
   --gradient-start: #F6F6F6;
   --gradient-end: #F6F6FF;
   --gradient-card: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  --color-bevi-sky: #D3E4F8;    /* Bevi case study hero band (matches the banner image) */
 
   /* Fonts */
   --font-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
   --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-hand: "Nanum Pen Script", "Comic Sans MS", cursive; /* case study step headings */
   --font-weight-regular: 400;
+  --font-weight-medium: 500;   /* <strong>; load Jost 500 on pages that use it */
 
   /* Type scale (mobile → desktop) */
   --fs-xl: clamp(3rem, 2.2rem + 3.8vw, 5rem);            /* 48 → 80px */
   --fs-heading: clamp(1.75rem, 1.65rem + 0.5vw, 2rem);    /* 28 → 32px  */
   --fs-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18 → 20px  */
   --fs-lead: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);    /* 20 → 24px, Jost intro statements */
-  --fs-hand: clamp(1.75rem, 1.1rem + 2.8vw, 3.75rem);     /* 28 → 60px, Nanum Pen Script */
   --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 1rem);     /* 14 → 16px, footer copyright */
+  --fs-label: 0.875rem;                                    /* 14px, uppercase eyebrow labels */
+  --fs-title: clamp(2.25rem, 1.88rem + 1.52vw, 3.25rem);   /* 36 → 52px, case study title */
+  --fs-section: clamp(1.75rem, 1.52rem + 0.95vw, 2.375rem); /* 28 → 38px, case study headings */
+  --fs-stat: clamp(4rem, 3.26rem + 3.05vw, 6rem);          /* 64 → 96px, results stat */
   --lh-xl: 1.2;
   --lh-heading: 1.25;
   --lh-body: 1.45;
@@ -49,13 +53,16 @@
   --header-height: clamp(4rem, 3.25rem + 2.2vw, 5rem); /* 64 → 80px */
   --section-gap: clamp(var(--space-8), 10vw, var(--space-10));
   --card-padding: clamp(var(--space-4), 4vw, 3.625rem); /* 24 → 58px */
-  --content-inset: clamp(0rem, 6vw - 1.5rem, 3.75rem);  /* 0 → 60px, extra indent for case study content */
+  --cs-section-gap: clamp(var(--space-7), 8vw, 7.5rem); /* 64 → 120px between case study sections */
+  --cs-section-gap-lg: clamp(var(--space-8), 11vw, var(--space-10)); /* 96 → 160px before major sections */
   --rule-weight: 4px;
   --project-img-max: clamp(18rem, 10rem + 16vw, 28rem);      /* card image height cap: 288 → 448px */
   --project-img-max-fill: clamp(18rem, 10rem + 18vw, 30rem); /* website screenshot: 288 → 480px */
 
   /* Effects */
   --shadow-header: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-shot: 0 8px 24px rgba(0, 0, 0, 0.06);       /* case study screenshots */
+  --radius-shot: 8px;
   --transition: 200ms ease;
 }
 
@@ -802,315 +809,270 @@ button:focus-visible {
 .password-dialog__help:hover { color: var(--color-accent); }
 
 /* ==========================================================================
-   Case study pages (work/*.html)
+   Case study pages (work/*.html) — shared by every case study
    ========================================================================== */
+strong { font-weight: var(--font-weight-medium); } /* pages using it load Jost 500 */
+
+/* Small uppercase accent label (summary labels, step numbers) */
 .eyebrow {
+  margin-bottom: var(--space-2);
   font-family: var(--font-sans);
-  font-size: var(--fs-body);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
   line-height: var(--lh-body);
   color: var(--color-accent);
   text-transform: uppercase;
 }
 
-.lead {
-  margin-top: var(--space-4);
-  font-size: var(--fs-lead);
-  line-height: 1.5;
+/* Serif section heading (The problem, Approach, steps, Results) */
+.cs-heading {
+  font-family: var(--font-serif);
+  font-size: var(--fs-section);
+  line-height: 1.2;
 }
 
-/* Grid helpers: width of the page content area and of N grid columns.
-   100cqw (not vw) so the scrollbar isn't counted — see .case-study below. */
-.case-study {
-  --content-w: calc(min(100cqw, var(--container-max)) - 2 * var(--page-margin));
-  --col-w: calc((var(--content-w) - 11 * var(--grid-gap)) / 12);
-}
-
-/* On wide screens, lead statements end on the line at the end of grid
-   column 9 (3/4 of the width). The text is indented by --content-inset, so
-   subtract that to land exactly on the column line. */
-@media (min-width: 75rem) {
-  .cs-inset .lead {
-    max-width: calc(9 * var(--col-w) + 8 * var(--grid-gap) - var(--content-inset));
-  }
-}
-
-.cs-card {
-  background: var(--gradient-card);
-  padding: var(--card-padding);
-}
-
-/* Content indented one step in from the page margin (design detail) */
-.cs-inset {
-  padding-inline: var(--content-inset);
-}
-/* Cards span grid columns 2–11 (one empty column each side) from tablet up */
-.cs-inset-card {
-  margin-inline: 0;
-}
-@media (min-width: 48rem) {
-  .cs-inset-card {
-    margin-inline: calc(var(--col-w) + var(--grid-gap));
-  }
+/* Accent rule that opens a section */
+.cs-rule {
+  width: 7.5rem; /* 120px */
+  margin-bottom: var(--space-4);
 }
 
 .cs-section {
-  margin-top: var(--space-8);
+  padding-top: var(--cs-section-gap);
 }
-.cs-section--tight {
-  margin-top: var(--space-5);
+/* Major sections (The problem, Approach, Results) get extra room */
+.cs-section--major {
+  padding-top: var(--cs-section-gap-lg);
 }
-/* first step card after the approach statement gets a full section gap */
-.cs-section:not(.cs-section--tight) + .cs-section--tight {
-  margin-top: var(--space-8);
+
+/* Body copy column, kept to a readable measure */
+.cs-prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 47.5rem; /* 760px */
 }
 
 /* --- Hero ---------------------------------------------------------------- */
-.cs-hero {
-  position: relative;
-  background: #D3E4F8; /* sampled from the banner image, shown while it loads */
-  overflow: hidden;
-}
+/* Band colour per project (matches the banner image's background) */
+.cs-hero--bevi { background: var(--color-bevi-sky); }
+
 .cs-hero__inner {
-  position: relative;
-  padding-top: var(--space-6);
+  padding-top: var(--space-8);
 }
-.cs-hero__text {
-  padding-inline: var(--content-inset);
-  max-width: 48rem;
+.cs-hero__meta,
+.cs-hero__tags {
+  font-size: var(--fs-small);
 }
-.cs-hero__meta {
-  margin-top: var(--space-5);
+.cs-hero__title {
+  max-width: 56.25rem; /* 900px */
+  margin: var(--space-3) 0 var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--fs-title);
+  line-height: 1.15;
+}
+.cs-hero__tags {
+  margin-bottom: var(--space-6);
 }
 .cs-hero__img {
-  display: block;
-  order: 2;
-  width: calc(100% - 2 * var(--page-margin));
-  margin: var(--space-5) auto 0;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
-  object-position: 72% center;
+  width: 100%;
 }
-/* Stacked (text, then banner) below 1200px: the banner's machines would
-   otherwise sit underneath the title on narrower screens. */
-@media (max-width: 74.99rem) {
-  .cs-hero { display: flex; flex-direction: column; padding-bottom: var(--space-4); }
-  .cs-hero__inner { order: 1; }
-}
-@media (min-width: 48rem) and (max-width: 74.99rem) {
+/* On phones the 4:1 banner gets too short: crop to 2:1 around the machines */
+@media (max-width: 47.99rem) {
   .cs-hero__img {
-    aspect-ratio: 3 / 1;
-    object-position: right center;
-    margin-bottom: var(--space-3);
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 78% center;
   }
-}
-/* Text over the banner on wide screens */
-@media (min-width: 75rem) {
-  .cs-hero {
-    min-height: clamp(20rem, 27.5vw, 25rem); /* ~400px at 1440 */
-    display: flex;
-    align-items: center;
-  }
-  .cs-hero__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    aspect-ratio: auto;
-    object-position: right center;
-  }
-  .cs-hero__inner {
-    padding-block: var(--space-6);
-  }
-  /* Banner machines start at ~54% of the width; keep the text left of them */
-  .cs-hero__text { max-width: min(52rem, 53vw - var(--page-margin) + var(--content-inset)); }
-  .cs-hero__text p { max-width: 30rem; }
 }
 
-/* --- The problem: impact icons -------------------------------------------- */
-/* Icons sit in an inset card below the problem statement */
-.cs-problem {
-  margin-top: var(--space-6);
-  padding-block: var(--space-7);
-}
-.cs-problem .cs-impacts {
-  margin-top: 0;
-}
-
-.cs-impacts {
+/* --- Summary + result callout -------------------------------------------- */
+.cs-summary {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6) var(--space-4);
-  max-width: 64rem;
-  margin: var(--space-7) auto 0;
-  text-align: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); /* 2 across on phones, 4 on desktop */
+  gap: var(--space-5) var(--space-4);
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--color-rule);
+  font-size: var(--fs-small);
 }
-.cs-impacts li {
+.cs-callout {
+  max-width: 55rem; /* 880px */
+  padding-top: var(--space-6);
+  font-family: var(--font-serif);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+.cs-callout__label { color: var(--color-accent); }
+
+/* --- Split section: rule + heading left, text right (stacked on mobile) -- */
+.cs-split {
+  display: grid;
+  gap: var(--space-5);
+}
+.cs-split__body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-}
-.cs-impacts {
-  --impact-h: clamp(7.5rem, 5rem + 6vw, 13.5rem);
-}
-.cs-impacts img {
-  height: var(--impact-h);
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-/* Tall, narrow images look smaller at the same height. Scale them up and let
-   the extra height extend upward so the labels stay aligned. */
-.cs-impacts img.is-tall {
-  height: calc(var(--impact-h) * 1.15);
-  margin-top: calc(var(--impact-h) * -0.15);
+  gap: var(--space-4);
 }
 @media (min-width: 56rem) {
-  .cs-impacts { grid-template-columns: repeat(4, 1fr); }
+  .cs-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-7);
+  }
+  /* line the text up with the heading, below the rule */
+  .cs-split__body { padding-top: calc(var(--rule-weight) + var(--space-4)); }
 }
 
-/* --- Numbered steps ------------------------------------------------------- */
-.cs-step {
-  --step-num-size: clamp(2.25rem, 0.75rem + 5vw, 5.25rem); /* 36 → 84px */
+/* Problem icons: 2 across on phones, 4 from tablet up */
+.cs-impacts {
   display: grid;
-  grid-template-columns: var(--step-num-size) minmax(0, 1fr);
-  column-gap: clamp(var(--space-3), 3vw, var(--space-5));
-  align-items: center;
-  padding-block: clamp(var(--space-5), 5vw, var(--space-8));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin-top: var(--space-7);
+  font-size: var(--fs-small);
+  text-align: center;
 }
-@media (min-width: 64rem) { /* below 1024px the cards are too narrow for extra padding */
-  .cs-step { padding-inline: var(--space-7); }
-}
-
-.cs-step__num {
-  display: grid;
-  place-items: center;
-  width: var(--step-num-size);
+.cs-impacts img {
+  width: 100%;
+  max-width: 11.25rem; /* 180px */
   aspect-ratio: 1;
-  background: url("../images/step-circle.svg") center / contain no-repeat;
-  font-family: var(--font-hand);
-  font-size: calc(var(--step-num-size) * 0.9);
-  line-height: 1;
-  padding-top: 0.08em; /* optical centring of the handwritten numerals */
+  object-fit: contain;
+  margin: 0 auto var(--space-3);
+}
+@media (min-width: 48rem) {
+  .cs-impacts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.cs-step__title {
-  font-family: var(--font-hand);
-  font-size: var(--fs-hand);
-  line-height: 1.05;
+/* Numbered outline of the steps (Approach) */
+.cs-outline {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-outline li {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-text);
+}
+.cs-outline__num {
+  display: block;
+  font-family: var(--font-serif);
+  color: var(--color-accent);
+}
+@media (min-width: 40rem) { /* stacked on phones */
+  .cs-outline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.cs-step__body {
-  grid-column: 1 / -1;
-  margin-top: var(--space-5);
-  max-width: 57.5rem; /* ~920px, matches design measure */
-}
-@media (min-width: 64rem) { /* indent under the title only when there is room */
-  .cs-step__body { grid-column: 2; }
-}
-.cs-step__body > p + p { margin-top: var(--space-5); }
+/* --- Steps ---------------------------------------------------------------- */
+.cs-step-num { margin-bottom: var(--space-3); }
+.cs-step-title { margin-bottom: var(--space-4); }
 
-/* Screen sequences (4 phone/tablet screens) */
+/* Screenshot styling shared by sequences and single large screens */
+.cs-shot {
+  width: 100%;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-shot);
+  box-shadow: var(--shadow-shot);
+}
+.cs-caption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* Screen sequences: 2 across on phones and tablets, 4 on desktop */
 .cs-screens {
   display: grid;
-  grid-template-columns: minmax(0, 17rem);
-  justify-content: center;
-  gap: var(--space-6);
-  margin-top: var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
 }
 .cs-screens figure { margin: 0; }
-.cs-screens img {
-  width: 100%;
-  border: 2px solid var(--color-text);
-}
-.cs-screens figcaption {
-  margin-top: var(--space-3);
-}
-@media (min-width: 40rem) {
-  .cs-screens {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-4);
-    justify-content: stretch;
-  }
-}
 @media (min-width: 64rem) {
   .cs-screens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Single large UI screenshot */
-.cs-feature-img {
-  width: 100%;
-  margin-block: var(--space-6);
-  border-radius: 8px;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+/* Single large screenshot between paragraphs */
+.cs-figure {
+  margin: var(--space-6) 0;
+  max-width: 47.5rem; /* 760px, same measure as the text */
 }
 
 /* --- Results -------------------------------------------------------------- */
+.cs-results__title { margin-bottom: var(--space-6); }
 .cs-results {
   display: grid;
+  gap: var(--space-6);
+  align-items: center;
 }
-.cs-results__media {
-  margin-top: var(--space-6);
+.cs-stat {
+  font-family: var(--font-serif);
+  font-size: var(--fs-stat);
+  line-height: 1;
+  color: var(--color-accent);
 }
-.cs-results__media img {
+.cs-stat__text {
+  max-width: 25.75rem; /* 412px */
+  margin: var(--space-3) 0 var(--space-5);
+}
+.cs-checklist {
+  font-size: var(--fs-small);
+}
+.cs-checklist li {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+.cs-checklist li:last-child { border-bottom: 1px solid var(--color-rule); }
+.cs-results__img {
   width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
-
-.cs-list {
-  margin-top: var(--space-5);
-  padding-left: var(--space-5);
-  list-style: none;
-}
-.cs-list li {
-  position: relative;
-}
-.cs-list li + li { margin-top: var(--space-1); }
-.cs-list li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--space-4));
-  top: 0.7em;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-/* Side by side: text ends at grid column 7, photo spans columns 8–12 and
-   runs to the page margin (past the content inset). */
 @media (min-width: 56rem) {
   .cs-results {
-    grid-template-columns:
-      calc(7 * var(--col-w) + 6 * var(--grid-gap) - var(--content-inset))
-      minmax(0, 1fr);
-    column-gap: var(--grid-gap);
-    align-items: center;
-    padding-right: 0;
-  }
-  .cs-results__media {
-    margin-top: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7);
   }
 }
 
 /* --- Back / next ---------------------------------------------------------- */
+/* Top rule here; the footer's rule closes it, so the footer sits right below */
 .cs-pager {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin-top: var(--space-6);
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--cs-section-gap);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-rule);
 }
-.cs-pager__link {
+.case-study + .site-footer { margin-top: 0; }
+
+.cs-pager__back {
   display: inline-flex;
   align-items: baseline;
   gap: 0.4em;
-  transition: color var(--transition);
+  color: var(--color-accent);
 }
-.cs-pager__link:hover { color: var(--color-accent); }
-.cs-pager__link:hover .cs-pager__back { transform: translateX(-4px); }
-.cs-pager__link:hover .text-link__arrow:not(.cs-pager__back) { transform: translateX(4px); }
+.cs-pager__back:hover .text-link__arrow,
+.cs-pager__back:focus-visible .text-link__arrow { transform: translateX(-4px); }
 
-/* Case study <main> is a size container so 100cqw = page width without the
-   scrollbar (used by the lead line-length calculation above). */
-.case-study {
-  container-type: inline-size;
+.cs-pager__next { text-align: right; }
+.cs-pager__label {
+  display: block;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
+.cs-pager__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lead);
+}
+.cs-pager__next:hover .cs-pager__title { color: var(--color-accent); }
+.cs-pager__next:hover .text-link__arrow { transform: translateX(4px); }

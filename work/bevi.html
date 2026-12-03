@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&family=Libre+Caslon+Text:wght@400&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Libre+Caslon+Text:wght@400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -38,153 +38,186 @@
   </header>
 
   <main id="main" class="case-study">
-    <!-- Hero -->
-    <section class="cs-hero" aria-labelledby="cs-title">
-      <img class="cs-hero__img" src="../images/bevi/hero-banner.avif" alt="Bevi countertop and standing water dispensers" width="3200" height="800">
+    <!-- Hero: text, then the full-width banner. The band colour matches the banner's sky. -->
+    <section class="cs-hero cs-hero--bevi" aria-labelledby="cs-title">
       <div class="container cs-hero__inner">
-        <div class="cs-hero__text">
-          <h1 class="section-title" id="cs-title">Reduced offline machines by 55% through cross-platform improvements</h1>
-          <p class="cs-hero__meta">Bevi <span aria-hidden="true">&nbsp;|&nbsp;</span> 2022</p>
-          <p>User Interface Design, User Experience Research, User Testing, Quality Testing</p>
-        </div>
+        <p class="cs-hero__meta">Bevi <span aria-hidden="true">&nbsp;|&nbsp;</span> 2022</p>
+        <h1 class="cs-hero__title" id="cs-title">Reduced offline machines by 55% through cross‑platform improvements</h1>
+        <p class="cs-hero__tags">User Interface Design <span aria-hidden="true">·</span> User Experience Research <span aria-hidden="true">·</span> User Testing <span aria-hidden="true">·</span> Quality Testing</p>
       </div>
+      <img class="cs-hero__img" src="../images/bevi/hero-banner.avif" alt="Bevi countertop and standing water dispensers" width="3200" height="800">
     </section>
 
-    <!-- The problem -->
-    <section class="container cs-section" aria-labelledby="problem-label">
-      <div class="cs-inset">
-        <h2 class="eyebrow" id="problem-label">The Problem</h2>
-        <p class="lead">40% of Bevi machines were offline, compromising the end user experience and making it impossible for service providers to monitor and maintain them. This impacted:</p>
-      </div>
+    <div class="container">
+      <!-- Project summary -->
+      <section class="cs-summary" aria-label="Project summary">
+        <div><h2 class="eyebrow">My role</h2><p>UX/UI Design Intern</p></div>
+        <div><h2 class="eyebrow">Team</h2><p>UX Designer, project managers, service team</p></div>
+        <div><h2 class="eyebrow">Timeline</h2><p>Two months, 2022</p></div>
+        <div><h2 class="eyebrow">Platforms</h2><p>Machine touchscreen, service panel, remote dashboard, install wizard</p></div>
+      </section>
+      <p class="cs-callout"><span class="cs-callout__label">Result:</span> Offline machines dropped 55%, with fewer service visits and better tracking for Bevi and its service providers.</p>
 
-      <div class="cs-card cs-inset-card cs-problem">
-        <ul class="cs-impacts">
-          <li>
-            <img src="../images/bevi/problem-tracking.png" alt="" width="400" height="400" loading="lazy">
-            <span>Tracking &amp; refilling</span>
-          </li>
-          <li>
-            <img class="is-tall" src="../images/bevi/problem-repairs.png" alt="" width="360" height="459" loading="lazy">
-            <span>Repairs</span>
-          </li>
-          <li>
-            <img src="../images/bevi/problem-recall.png" alt="" width="400" height="345" loading="lazy">
-            <span>Flavor recall</span>
-          </li>
-          <li>
-            <img src="../images/bevi/problem-updates.png" alt="" width="400" height="387" loading="lazy">
-            <span>System updates</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Our approach -->
-    <section class="container cs-section" aria-labelledby="approach-label">
-      <div class="cs-inset">
-        <h2 class="eyebrow" id="approach-label">Our Approach</h2>
-        <p class="lead">By conducting user interviews with service providers, talking to office managers, and reviewing work order data, we identified three areas that needed improvement to get machines back online.</p>
-      </div>
-    </section>
-
-    <!-- Step 1 -->
-    <section class="container cs-section cs-section--tight" aria-labelledby="step-1">
-      <div class="cs-card cs-inset-card cs-step">
-        <span class="cs-step__num" aria-hidden="true">1</span>
-        <h2 class="cs-step__title" id="step-1">Reconnect End users</h2>
-        <div class="cs-step__body">
-          <p>For end users, the only way to know the machine was offline was by a grayed out QR code in the upper corner that most users never interacted with. And if they did notice they were offline, there was no reason for them to care, and there was nothing they could do except complain to their office manager.</p>
-          <p>Our new design empowered end users by allowing them to solve the problem within one minute without needing to schedule a service visit at all. Here’s how it works:</p>
-
-          <div class="cs-screens">
-            <figure>
-              <img src="../images/bevi/offline-button.jpg" alt="Bevi touchscreen with a red offline button in the top corner" width="640" height="1024" loading="lazy">
-              <figcaption>Button alerts user of the offline state</figcaption>
-            </figure>
-            <figure>
-              <img src="../images/bevi/offline-speech-bubble.jpg" alt="Bevi touchscreen with a speech bubble explaining that reconnecting lets the provider know when to restock" width="640" height="1024" loading="lazy">
-              <figcaption>Speech bubble communications why users care</figcaption>
-            </figure>
-            <figure>
-              <img src="../images/bevi/offline-popup.jpg" alt="Reconnect Internet popup with a Wifi Picker button" width="640" height="1024" loading="lazy">
-              <figcaption>Popup provides further information</figcaption>
-            </figure>
-            <figure>
-              <img src="../images/bevi/offline-wifi-picker.png" alt="WiFi picker listing available networks" width="640" height="1030" loading="lazy">
-              <figcaption>Wifi picker allows user to reconnect themselves</figcaption>
-            </figure>
+      <!-- The problem -->
+      <section class="cs-section cs-section--major" aria-labelledby="problem-title">
+        <div class="cs-split">
+          <div class="cs-split__head">
+            <hr class="accent-rule cs-rule">
+            <h2 class="cs-heading" id="problem-title">The problem</h2>
+          </div>
+          <div class="cs-split__body">
+            <p><strong>40% of Bevi machines were offline</strong>, compromising the end user experience and making it impossible for service providers to monitor and maintain them. This impacted:</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Step 2 -->
-    <section class="container cs-section cs-section--tight" aria-labelledby="step-2">
-      <div class="cs-card cs-inset-card cs-step">
-        <span class="cs-step__num" aria-hidden="true">2</span>
-        <h2 class="cs-step__title" id="step-2">Notify Technicians</h2>
-        <div class="cs-step__body">
+        <!-- Icons are decorative: each has a visible label -->
+        <ul class="cs-impacts">
+          <li><img src="../images/bevi/problem-tracking.png" alt="" width="400" height="400" loading="lazy">Tracking &amp; refilling</li>
+          <li><img src="../images/bevi/problem-repairs.png" alt="" width="360" height="459" loading="lazy">Repairs</li>
+          <li><img src="../images/bevi/problem-recall.png" alt="" width="400" height="345" loading="lazy">Flavor recall</li>
+          <li><img src="../images/bevi/problem-updates.png" alt="" width="400" height="387" loading="lazy">System updates</li>
+        </ul>
+      </section>
+
+      <!-- Approach -->
+      <section class="cs-section cs-section--major cs-split" aria-labelledby="approach-title">
+        <div class="cs-split__head">
+          <hr class="accent-rule cs-rule">
+          <h2 class="cs-heading" id="approach-title">Approach</h2>
+        </div>
+        <div class="cs-split__body">
+          <p>By conducting user interviews with service providers, talking to office managers, and reviewing work order data, we identified three areas that needed improvement to get machines back online.</p>
+          <ol class="cs-outline">
+            <li><span class="cs-outline__num">01</span> Reconnect end users</li>
+            <li><span class="cs-outline__num">02</span> Notify technicians</li>
+            <li><span class="cs-outline__num">03</span> Require connection on install</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Step 1 -->
+      <section class="cs-section" aria-labelledby="step-1">
+        <p class="eyebrow cs-step-num">01</p>
+        <h2 class="cs-heading cs-step-title" id="step-1">Reconnect end users</h2>
+        <div class="cs-prose">
+          <p>For end users, the only way to know the machine was offline was by a grayed out QR code in the upper corner that most users never interacted with. And if they did notice they were offline, there was no reason for them to care, and there was nothing they could do except complain to their office manager.</p>
+          <p>Our new design empowered end users by allowing them to solve the problem within one minute without needing to schedule a service visit at all.</p>
+        </div>
+
+        <ol class="cs-screens">
+          <li>
+            <figure>
+              <img class="cs-shot" src="../images/bevi/offline-button.jpg" alt="Bevi touchscreen with a red offline button in the top corner" width="640" height="1024" loading="lazy">
+              <figcaption class="cs-caption">Button alerts user of the offline state</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img class="cs-shot" src="../images/bevi/offline-speech-bubble.jpg" alt="Bevi touchscreen with a speech bubble explaining why reconnecting matters" width="640" height="1024" loading="lazy">
+              <figcaption class="cs-caption">Speech bubble communicates why users care</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img class="cs-shot" src="../images/bevi/offline-popup.jpg" alt="Reconnect Internet popup with a Wifi Picker button" width="640" height="1024" loading="lazy">
+              <figcaption class="cs-caption">Popup provides further information</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img class="cs-shot" src="../images/bevi/offline-wifi-picker.png" alt="WiFi picker listing available networks" width="640" height="1030" loading="lazy">
+              <figcaption class="cs-caption">Wifi picker lets users reconnect themselves</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="cs-section" aria-labelledby="step-2">
+        <p class="eyebrow cs-step-num">02</p>
+        <h2 class="cs-heading cs-step-title" id="step-2">Notify technicians</h2>
+        <div class="cs-prose">
           <p>We discovered that technicians often didn’t notice when a machine was offline, meaning even when they went to service it, they wouldn’t bother reconnecting it. So we needed to make the offline state more prominent both in the service panel on the machine and on the remote service dashboard.</p>
           <p>On the machine’s service panel, we utilized the alert system we already had in place and added offline machine as an alert type. This maintained consistency and fit into the system technicians already understood. Every time they serviced a machine, they already checked the machine alerts so this fix fit into their workflow seamlessly.</p>
-
-          <img class="cs-feature-img" src="../images/bevi/machine-alerts.jpg" alt="Machine Alerts panel listing Machine Offline as an alert, with a QR code to a troubleshooting article and a Go to Settings button" width="1800" height="1158" loading="lazy">
-
-          <p>On the remote service dashboard, we took a slightly stronger approach to call attention to the offline machines. Since we already had an offline icon that was being ignored, we realized we needed to emphasize that having offline machines actually made the job of the technicians harder. To do this, we removed unreliable information from the homepage and grayed out unreliable information on the machine page. This called attention to the offline state and communicated the connection between bad data and offline machines.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Step 3 -->
-    <section class="container cs-section cs-section--tight" aria-labelledby="step-3">
-      <div class="cs-card cs-inset-card cs-step">
-        <span class="cs-step__num" aria-hidden="true">3</span>
-        <h2 class="cs-step__title" id="step-3">Require connection on Installation</h2>
-        <div class="cs-step__body">
-          <p>Many of the offline machines had simply never been connected to the internet, so I rode along with technicians and watched them do installations. I also reviewed the install process across all our machines and discovered that some machines did not have an installation wizard. By creating a new version of the installation wizard for those machines, and including steps to connect the machine to internet, we could ensure that all machines were connected upon installation. The wizard included simple instructions for connecting to the internet in three different ways. This provided enough flexibility to work for almost any installation and made sure technicians remembered to always connect the machine.</p>
+        <figure class="cs-figure">
+          <img class="cs-shot" src="../images/bevi/machine-alerts.jpg" alt="Machine Alerts panel listing Machine Offline as an alert, with a QR code to a troubleshooting article" width="1800" height="1158" loading="lazy">
+          <figcaption class="cs-caption">Offline added as an alert type in the existing service panel</figcaption>
+        </figure>
 
-          <div class="cs-screens">
+        <div class="cs-prose">
+          <p>On the remote service dashboard, we took a slightly stronger approach to call attention to the offline machines. Since we already had an offline icon that was being ignored, we removed unreliable information from the homepage and grayed out unreliable information on the machine page. This called attention to the offline state and communicated the connection between bad data and offline machines.</p>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="cs-section" aria-labelledby="step-3">
+        <p class="eyebrow cs-step-num">03</p>
+        <h2 class="cs-heading cs-step-title" id="step-3">Require connection on installation</h2>
+        <div class="cs-prose">
+          <p>Many of the offline machines had simply never been connected to the internet, so I rode along with technicians and watched them do installations. I also reviewed the install process across all our machines and discovered that some machines did not have an installation wizard.</p>
+          <p>By creating a new version of the installation wizard for those machines, and including steps to connect the machine to internet, we could ensure that all machines were connected upon installation. The wizard included simple instructions for connecting in three different ways, flexible enough for almost any installation.</p>
+        </div>
+
+        <ol class="cs-screens">
+          <li>
             <figure>
-              <img src="../images/bevi/install-connect.jpg" alt="Installation wizard step: Connect to Internet, with Ethernet, WiFi and OptConnect options" width="640" height="1034" loading="lazy">
+              <img class="cs-shot" src="../images/bevi/install-connect.jpg" alt="Installation wizard step: Connect to Internet, with Ethernet, WiFi and OptConnect options" width="640" height="1034" loading="lazy">
+              <figcaption class="cs-caption">Choose a connection method</figcaption>
             </figure>
+          </li>
+          <li>
             <figure>
-              <img src="../images/bevi/install-ethernet.jpg" alt="Installation wizard step: Connect via Ethernet instructions" width="640" height="1036" loading="lazy">
+              <img class="cs-shot" src="../images/bevi/install-ethernet.jpg" alt="Installation wizard step: Connect via Ethernet instructions" width="640" height="1036" loading="lazy">
+              <figcaption class="cs-caption">Ethernet instructions</figcaption>
             </figure>
+          </li>
+          <li>
             <figure>
-              <img src="../images/bevi/install-optconnect.jpg" alt="Installation wizard step: Install OptConnect instructions" width="640" height="1028" loading="lazy">
+              <img class="cs-shot" src="../images/bevi/install-optconnect.jpg" alt="Installation wizard step: Install OptConnect instructions" width="640" height="1028" loading="lazy">
+              <figcaption class="cs-caption">OptConnect instructions</figcaption>
             </figure>
+          </li>
+          <li>
             <figure>
-              <img src="../images/bevi/install-confirmation.jpg" alt="Installation wizard dialog asking for the OptConnect serial number" width="640" height="1033" loading="lazy">
+              <img class="cs-shot" src="../images/bevi/install-confirmation.jpg" alt="Installation wizard dialog asking for the OptConnect serial number" width="640" height="1033" loading="lazy">
+              <figcaption class="cs-caption">Confirm with serial number</figcaption>
             </figure>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Results -->
+      <section class="cs-section cs-section--major" aria-labelledby="results-title">
+        <hr class="accent-rule cs-rule">
+        <h2 class="cs-heading cs-results__title" id="results-title">Results</h2>
+        <div class="cs-results">
+          <div class="cs-results__body">
+            <p class="cs-stat">55%</p>
+            <p class="cs-stat__text">fewer offline machines, improving the experience for customers and service providers alike.</p>
+            <ul class="cs-checklist">
+              <li>Fewer service visits needed to reconnect</li>
+              <li>Less time with empty flavors and enhancements</li>
+              <li>Clearer communication to service providers</li>
+              <li>Improved tracking and diagnostics for Bevi</li>
+            </ul>
           </div>
+          <img class="cs-results__img" src="../images/bevi/results-customer.jpg" alt="A person choosing a flavor on a Bevi machine’s touchscreen" width="1068" height="1068" loading="lazy">
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Results -->
-    <section class="container cs-section" aria-labelledby="results-label">
-      <div class="cs-inset cs-results">
-        <div class="cs-results__body">
-          <h2 class="eyebrow" id="results-label">Our Results</h2>
-          <p class="lead">These updates reduced offline machines by 55% and improved the user experience for customers and service providers alike. The results meant:</p>
-          <ul class="cs-list">
-            <li>Fewer service visits needed to reconnect</li>
-            <li>Less time with empty flavors and enhancements</li>
-            <li>Clearer communication to service providers</li>
-            <li>Improved tracking and diagnostics for Bevi</li>
-          </ul>
-        </div>
-        <div class="cs-results__media">
-          <img src="../images/bevi/results-customer.jpg" alt="A person choosing a flavor on a Bevi machine's touchscreen" width="1068" height="1068" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <nav class="container cs-pager" aria-label="Case study navigation">
-      <a class="cs-pager__link" href="../index.html#work"><span class="text-link__arrow cs-pager__back" aria-hidden="true">←</span> Back to home</a>
-      <!-- Next project hidden until more case studies exist:
-      <a class="cs-pager__link" href="flux-onboard.html">Next project <span class="text-link__arrow" aria-hidden="true">→</span></a>
-      -->
-    </nav>
+      <!-- Bottom rule comes from the footer that follows -->
+      <nav class="cs-pager" aria-label="More projects">
+        <a class="cs-pager__back" href="../index.html#work"><span class="text-link__arrow" aria-hidden="true">←</span> Back to all work</a>
+        <!-- Next project hidden until more case studies exist:
+        <a class="cs-pager__next" href="flux-onboard.html">
+          <span class="cs-pager__label">Next project</span>
+          <span class="cs-pager__title">Flux Marine: onboard &amp; app <span class="text-link__arrow" aria-hidden="true">→</span></span>
+        </a>
+        -->
+      </nav>
+    </div>
   </main>
 
   <footer class="site-footer">
