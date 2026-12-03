@@ -6,6 +6,8 @@
   --color-bg: #FBFBFB;
   --color-text: #000000;
   --color-accent: #4961FF;
+  --color-text-muted: #6B6B6B; /* secondary text (footer copyright); 5:1 contrast on --color-bg */
+  --color-rule: #E2E2E2;       /* hairline dividers (footer) */
   --gradient-start: #F6F6F6;
   --gradient-end: #F6F6FF;
   --gradient-card: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
@@ -22,6 +24,7 @@
   --fs-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18 → 20px  */
   --fs-lead: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);    /* 20 → 24px, Jost intro statements */
   --fs-hand: clamp(1.75rem, 1.1rem + 2.8vw, 3.75rem);     /* 28 → 60px, Nanum Pen Script */
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 1rem);     /* 14 → 16px, footer copyright */
   --lh-xl: 1.2;
   --lh-heading: 1.25;
   --lh-body: 1.45;
@@ -527,7 +530,10 @@ button:focus-visible {
   margin-bottom: var(--space-4);
 }
 
-.cta__body .text-link {
+.cta__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
   margin-top: var(--space-5);
 }
 
@@ -615,37 +621,34 @@ button:focus-visible {
   padding-bottom: var(--space-6);
 }
 
+/* Rule sits on the inner wrapper so it stops at the page margins.
+   Mobile: links row, then copyright below, both left-aligned.
+   Desktop: links left, copyright right. */
 .site-footer__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-rule);
 }
 
 .site-footer__links {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-5);
 }
 
 .site-footer__copy {
-  align-self: flex-end;
-  margin-top: var(--space-5);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 48rem) {
   .site-footer__inner {
     flex-direction: row;
-    align-items: center;
-    gap: var(--space-5);
-  }
-  .site-footer__links {
-    flex-direction: row;
-    gap: var(--space-5);
-    margin-left: auto;
-  }
-  .site-footer__copy {
-    align-self: auto;
-    margin-top: 0;
+    align-items: baseline;
+    justify-content: space-between;
   }
 }
 
