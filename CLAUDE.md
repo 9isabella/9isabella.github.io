@@ -11,6 +11,7 @@ Live at https://isabellalombino.com (custom domain set via the `CNAME` file).
 - `work/*.html` — case study pages (e.g. `work/bevi.html`). Use `../` for all asset/page paths.
 - `css/styles.css` — all styles for every page; design tokens live in `:root` at the top
 - `js/main.js` — header scroll shadow, mobile menu, case-study password popup
+- `files/` — downloadable documents (resume PDF: `files/Lombino_Isabella_Resume.pdf`, copied from `assets/`; header "Resume" and the About page link open it in a new tab). Re-copy here when the resume changes.
 - `images/` — web-optimized images actually used by the site; one subfolder per case study (`images/bevi/`)
 - `assets/` — original source assets (full-size, incl. `.HEIC` originals — not referenced by the site). **Git-ignored**; export web-sized copies into `images/`. One subfolder per case study (`assets/bevi/`).
 - `design/` — Figma screenshots, **private, git-ignored**. Use as the visual reference when building pages.

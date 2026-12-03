@@ -530,7 +530,8 @@ button:focus-visible {
   margin-bottom: var(--space-4);
 }
 
-.cta__links {
+/* A row of text links (home CTA, About page); wraps on narrow screens */
+.link-row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-6);
@@ -596,7 +597,6 @@ button:focus-visible {
 .about__title { margin-top: var(--space-5); }
 .about__body p { margin-top: var(--space-5); }
 .about__title + p { margin-top: var(--space-6); }
-.about__body .text-link { margin-top: var(--space-5); }
 
 @media (min-width: 64rem) {
   .about {
