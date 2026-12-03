@@ -555,6 +555,59 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   About page
+   ========================================================================== */
+.about {
+  padding-top: var(--space-6);
+  row-gap: var(--space-7);
+}
+
+/* Four-photo collage. Box = mountains' left edge → hiking photo's right edge;
+   the frisbee photo bleeds left to the edge of the screen. */
+.collage--about {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 36rem;
+  aspect-ratio: 593 / 673;
+}
+.about__mountains { left: 0;      top: 0;      width: 78.58%; height: 39.82%; }
+.about__hiking    { left: 46.88%; top: 22.73%; width: 53.12%; height: 62.41%; }
+.about__pasta     { left: 21.92%; top: 65.82%; width: 29.17%; height: 34.18%; }
+/* Uncropped 3:2 photo; its width tracks the bleed, so it's anchored by its
+   bottom edge to keep the same overlap with the pasta photo at every size. */
+.about__frisbee {
+  left: calc(-1 * var(--page-margin));
+  bottom: 24%;
+  width: calc(33.56% + var(--page-margin));
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.about__body {
+  grid-column: 1 / -1;
+  max-width: 38rem;
+}
+.about__title { margin-top: var(--space-5); }
+.about__body p { margin-top: var(--space-5); }
+.about__title + p { margin-top: var(--space-6); }
+.about__body .text-link { margin-top: var(--space-5); }
+
+@media (min-width: 64rem) {
+  .about {
+    padding-top: var(--space-9);
+    align-items: start;
+  }
+  .collage--about {
+    grid-column: 1 / 7;
+    grid-row: 1; /* text is first in the HTML; pull the collage up beside it */
+    max-width: none;
+    width: auto;
+    margin-right: var(--space-5);
+  }
+  .about__body { grid-column: 7 / -1; grid-row: 1; }
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {

@@ -6,6 +6,8 @@ Live at https://isabellalombino.com (custom domain set via the `CNAME` file).
 ## Project structure
 
 - `index.html` — Home page
+- Links to the home page use `index.html` explicitly (not `./`), so they also work when previewing files locally. The header name goes to `index.html` (`#top` on the home page itself).
+- `about.html` — About page (header "About" links here on every page; the home CTA section keeps `id="about"`)
 - `work/*.html` — case study pages (e.g. `work/bevi.html`). Use `../` for all asset/page paths.
 - `css/styles.css` — all styles for every page; design tokens live in `:root` at the top
 - `js/main.js` — header scroll shadow, mobile menu, case-study password popup
@@ -58,6 +60,11 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 - Hero fills the first screen on desktop (home) so the next section starts cleanly below the fold.
 - Text links ("Explore case study →"): Jost, accent color, arrow nudges right on hover.
 - Project cards alternate image left / image right on desktop; image always on top on mobile.
+
+### About page (`about.html`)
+
+- Four-photo B&W collage (`.collage--about`, images in `images/about/`) in grid columns 1–6, text (accent rule, serif `h1`, body, "Get in touch →") in columns 7–12, from 1024px up; below that the text comes first and the collage stacks below it (text is first in the HTML; `grid-row: 1` puts both side by side on desktop).
+- The frisbee photo bleeds left to the page edge (`left: -var(--page-margin)`). DOM order of the images = stacking order.
 
 ### Case study pages (see `work/bevi.html`)
 
