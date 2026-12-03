@@ -23,12 +23,12 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 | ---------- | ------------------ | ------- | -------------- | -------------- |
 | XL         | Libre Caslon Text  | Regular | 80px           | `--fs-xl`      |
 | Headings   | Libre Caslon Text  | Regular | 32px           | `--fs-heading` |
-| Lead       | Jost               | Regular | 30px           | `--fs-lead`    |
+| Lead       | Jost               | Regular | 24px           | `--fs-lead`    |
 | Body       | Jost               | Regular | 20px           | `--fs-body`    |
 | Step title | Nanum Pen Script   | Regular | 60px           | `--fs-hand`    |
 
 - Font families: `--font-serif` (Libre Caslon Text), `--font-sans` (Jost), `--font-hand` (Nanum Pen Script — case study step headings only). Loaded from Google Fonts; only load Nanum Pen Script on pages that use it.
-- Sizes scale down fluidly on small screens via `clamp()` (XL → 48px, headings → 28px, lead → 22px, body → 18px, step title → 28px on mobile).
+- Sizes scale down fluidly on small screens via `clamp()` (XL → 48px, headings → 28px, lead → 20px, body → 18px, step title → 28px on mobile).
 
 ### Colors
 
@@ -61,12 +61,12 @@ Always use the CSS variables below — never hard-code colors, fonts, or font si
 
 ### Case study pages (see `work/bevi.html`)
 
-- Hero: full-bleed banner image behind the serif title + meta on desktop; on mobile the image sits below the text.
-- `.eyebrow` (accent, uppercase) label + `.lead` statement for "The Problem", "Our Approach", "Our Results".
-- `.cs-card` = gradient card. Full-width cards for Problem/Results; inset step cards use `.cs-inset-card`.
+- Hero: full-bleed banner image behind the serif title + meta from 1200px up (text kept left of the product in the banner); below 1200px the image sits below the text.
+- `.eyebrow` (accent, uppercase) label + `.lead` statement for "The Problem", "Our Approach", "Our Results". Sections are unboxed and indented with `.cs-inset`; from 1200px up, lead text ends on the line at the end of grid column 9 (3/4 width). `--col-w` / `--content-w` (set on `.case-study`) give exact grid-column widths.
+- `.cs-card` + `.cs-inset-card` = gradient card spanning grid columns 2–11 (one empty column each side) from 768px up; full width on phones. Used for the problem icons (below the problem statement) and each numbered step. Icon images should be trimmed to their visible content; add `.is-tall` to a tall, narrow icon so it reads the same size as the others. Step body text indents under the title only from 1024px up.
 - Numbered steps (`.cs-step`): number in the hand-drawn ring (`images/step-circle.svg`) + `--font-hand` title; body text max ~920px.
 - Screen sequences (`.cs-screens`): 4 across on desktop, 2 on tablet, 1 on mobile; 2px black border; caption below.
 - Large UI screenshots (`.cs-feature-img`): rounded corners + soft shadow.
-- Results: text left, product image bottom-aligned right; stacks on mobile.
-- Ends with "← Back to home" (`.cs-pager`). "Next project →" is commented out until more case studies exist.
+- Results: unboxed; text ends at grid column 7, photo spans columns 8–12 to the page margin, vertically centred; stacks on mobile.
+- Ends with "← Back to home" (`.cs-pager`), left-aligned with the footer at the page margin. "Next project →" is commented out until more case studies exist.
 - Case study links on the home page go through the password popup (temporary soft gate).

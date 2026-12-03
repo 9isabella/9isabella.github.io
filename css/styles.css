@@ -20,7 +20,7 @@
   --fs-xl: clamp(3rem, 2.2rem + 3.8vw, 5rem);            /* 48 → 80px */
   --fs-heading: clamp(1.75rem, 1.65rem + 0.5vw, 2rem);    /* 28 → 32px  */
   --fs-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18 → 20px  */
-  --fs-lead: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);  /* 22 → 30px, Jost intro statements */
+  --fs-lead: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);    /* 20 → 24px, Jost intro statements */
   --fs-hand: clamp(1.75rem, 1.1rem + 2.8vw, 3.75rem);     /* 28 → 60px, Nanum Pen Script */
   --lh-xl: 1.2;
   --lh-heading: 1.25;
@@ -743,6 +743,22 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+/* Grid helpers: width of the page content area and of N grid columns.
+   100cqw (not vw) so the scrollbar isn't counted — see .case-study below. */
+.case-study {
+  --content-w: calc(min(100cqw, var(--container-max)) - 2 * var(--page-margin));
+  --col-w: calc((var(--content-w) - 11 * var(--grid-gap)) / 12);
+}
+
+/* On wide screens, lead statements end on the line at the end of grid
+   column 9 (3/4 of the width). The text is indented by --content-inset, so
+   subtract that to land exactly on the column line. */
+@media (min-width: 75rem) {
+  .cs-inset .lead {
+    max-width: calc(9 * var(--col-w) + 8 * var(--grid-gap) - var(--content-inset));
+  }
+}
+
 .cs-card {
   background: var(--gradient-card);
   padding: var(--card-padding);
@@ -752,8 +768,14 @@ button:focus-visible {
 .cs-inset {
   padding-inline: var(--content-inset);
 }
+/* Cards span grid columns 2–11 (one empty column each side) from tablet up */
 .cs-inset-card {
-  margin-inline: var(--content-inset);
+  margin-inline: 0;
+}
+@media (min-width: 48rem) {
+  .cs-inset-card {
+    margin-inline: calc(var(--col-w) + var(--grid-gap));
+  }
 }
 
 .cs-section {
@@ -793,11 +815,21 @@ button:focus-visible {
   object-fit: cover;
   object-position: 72% center;
 }
-@media (max-width: 47.99rem) {
+/* Stacked (text, then banner) below 1200px: the banner's machines would
+   otherwise sit underneath the title on narrower screens. */
+@media (max-width: 74.99rem) {
   .cs-hero { display: flex; flex-direction: column; padding-bottom: var(--space-4); }
   .cs-hero__inner { order: 1; }
 }
-@media (min-width: 48rem) {
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .cs-hero__img {
+    aspect-ratio: 3 / 1;
+    object-position: right center;
+    margin-bottom: var(--space-3);
+  }
+}
+/* Text over the banner on wide screens */
+@media (min-width: 75rem) {
   .cs-hero {
     min-height: clamp(20rem, 27.5vw, 25rem); /* ~400px at 1440 */
     display: flex;
@@ -815,15 +847,19 @@ button:focus-visible {
   .cs-hero__inner {
     padding-block: var(--space-6);
   }
-  .cs-hero__text { max-width: 52rem; }
+  /* Banner machines start at ~54% of the width; keep the text left of them */
+  .cs-hero__text { max-width: min(52rem, 53vw - var(--page-margin) + var(--content-inset)); }
+  .cs-hero__text p { max-width: 30rem; }
 }
 
 /* --- The problem: impact icons -------------------------------------------- */
+/* Icons sit in an inset card below the problem statement */
 .cs-problem {
+  margin-top: var(--space-6);
   padding-block: var(--space-7);
 }
-@media (min-width: 48rem) {
-  .cs-problem { padding-inline: calc(var(--card-padding) + var(--space-2)); }
+.cs-problem .cs-impacts {
+  margin-top: 0;
 }
 
 .cs-impacts {
@@ -840,11 +876,20 @@ button:focus-visible {
   align-items: center;
   gap: var(--space-3);
 }
+.cs-impacts {
+  --impact-h: clamp(7.5rem, 5rem + 6vw, 13.5rem);
+}
 .cs-impacts img {
-  height: clamp(7.5rem, 5rem + 6vw, 13.5rem);
+  height: var(--impact-h);
   width: auto;
   max-width: 100%;
   object-fit: contain;
+}
+/* Tall, narrow images look smaller at the same height. Scale them up and let
+   the extra height extend upward so the labels stay aligned. */
+.cs-impacts img.is-tall {
+  height: calc(var(--impact-h) * 1.15);
+  margin-top: calc(var(--impact-h) * -0.15);
 }
 @media (min-width: 56rem) {
   .cs-impacts { grid-template-columns: repeat(4, 1fr); }
@@ -859,7 +904,7 @@ button:focus-visible {
   align-items: center;
   padding-block: clamp(var(--space-5), 5vw, var(--space-8));
 }
-@media (min-width: 48rem) {
+@media (min-width: 64rem) { /* below 1024px the cards are too narrow for extra padding */
   .cs-step { padding-inline: var(--space-7); }
 }
 
@@ -886,7 +931,7 @@ button:focus-visible {
   margin-top: var(--space-5);
   max-width: 57.5rem; /* ~920px, matches design measure */
 }
-@media (min-width: 48rem) {
+@media (min-width: 64rem) { /* indent under the title only when there is room */
   .cs-step__body { grid-column: 2; }
 }
 .cs-step__body > p + p { margin-top: var(--space-5); }
@@ -929,20 +974,12 @@ button:focus-visible {
 /* --- Results -------------------------------------------------------------- */
 .cs-results {
   display: grid;
-  padding-bottom: 0;
-  overflow: hidden;
-}
-.cs-results__body {
-  padding-top: var(--space-4);
 }
 .cs-results__media {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
   margin-top: var(--space-6);
 }
 .cs-results__media img {
-  width: min(100%, 22rem);
+  width: 100%;
 }
 
 .cs-list {
@@ -965,20 +1002,20 @@ button:focus-visible {
   background: currentColor;
 }
 
+/* Side by side: text ends at grid column 7, photo spans columns 8–12 and
+   runs to the page margin (past the content inset). */
 @media (min-width: 56rem) {
   .cs-results {
-    grid-template-columns: 3fr 2fr;
-    column-gap: var(--space-6);
-    padding-left: calc(var(--card-padding) + var(--space-2));
-  }
-  .cs-results__body {
-    align-self: center;
-    padding-block: var(--space-8);
+    grid-template-columns:
+      calc(7 * var(--col-w) + 6 * var(--grid-gap) - var(--content-inset))
+      minmax(0, 1fr);
+    column-gap: var(--grid-gap);
+    align-items: center;
+    padding-right: 0;
   }
   .cs-results__media {
-    margin-top: var(--space-7);
+    margin-top: 0;
   }
-  .cs-results__media img { width: min(100%, 26rem); }
 }
 
 /* --- Back / next ---------------------------------------------------------- */
@@ -993,9 +1030,12 @@ button:focus-visible {
   gap: 0.4em;
   transition: color var(--transition);
 }
-@media (min-width: 48rem) {
-  .cs-pager { padding-inline: calc(var(--page-margin) + var(--space-4)); }
-}
 .cs-pager__link:hover { color: var(--color-accent); }
 .cs-pager__link:hover .cs-pager__back { transform: translateX(-4px); }
 .cs-pager__link:hover .text-link__arrow:not(.cs-pager__back) { transform: translateX(4px); }
+
+/* Case study <main> is a size container so 100cqw = page width without the
+   scrollbar (used by the lead line-length calculation above). */
+.case-study {
+  container-type: inline-size;
+}
