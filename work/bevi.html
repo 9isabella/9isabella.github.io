@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bevi: Reduced offline machines by 55% — Isabella Lombino</title>
+  <meta name="description" content="Bevi case study: reducing offline machines by 55% through cross-platform improvements for end users, technicians and installation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&family=Libre+Caslon+Text:wght@400&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-header__name" href="../">Isabella Lombino</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="menu-toggle__open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V16H21V18H3ZM3 13V11H21V13H3ZM3 8V6H21V8H3Z" fill="currentColor"/></svg>
+        <svg class="menu-toggle__close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4Z" fill="currentColor"/></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#about">About</a></li>
+          <li hidden><a href="#">Resume</a></li> <!-- hidden until resume is ready: remove "hidden" to show -->
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <!-- Hero -->
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <img class="cs-hero__img" src="../images/bevi/hero-banner.avif" alt="Bevi countertop and standing water dispensers" width="3200" height="800">
+      <div class="container cs-hero__inner">
+        <div class="cs-hero__text">
+          <h1 class="section-title" id="cs-title">Reduced offline machines by 55% through cross-platform improvements</h1>
+          <p class="cs-hero__meta">Bevi <span aria-hidden="true">&nbsp;|&nbsp;</span> 2022</p>
+          <p>User Interface Design, User Experience Research, User Testing, Quality Testing</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section class="container cs-section" aria-labelledby="problem-label">
+      <div class="cs-card cs-problem">
+        <h2 class="eyebrow" id="problem-label">The Problem</h2>
+        <p class="lead">40% of Bevi machines were offline, compromising the end user experience and making it impossible for service providers to monitor and maintain them. This impacted:</p>
+
+        <ul class="cs-impacts">
+          <li>
+            <img src="../images/bevi/problem-tracking.png" alt="" width="400" height="400" loading="lazy">
+            <span>Tracking &amp; refilling</span>
+          </li>
+          <li>
+            <img src="../images/bevi/problem-repairs.png" alt="" width="400" height="470" loading="lazy">
+            <span>Repairs</span>
+          </li>
+          <li>
+            <img src="../images/bevi/problem-recall.png" alt="" width="400" height="345" loading="lazy">
+            <span>Flavor recall</span>
+          </li>
+          <li>
+            <img src="../images/bevi/problem-updates.png" alt="" width="400" height="387" loading="lazy">
+            <span>System updates</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Our approach -->
+    <section class="container cs-section" aria-labelledby="approach-label">
+      <div class="cs-inset">
+        <h2 class="eyebrow" id="approach-label">Our Approach</h2>
+        <p class="lead">By conducting user interviews with service providers, talking to office managers, and reviewing work order data, we identified three areas that needed improvement to get machines back online.</p>
+      </div>
+    </section>
+
+    <!-- Step 1 -->
+    <section class="container cs-section cs-section--tight" aria-labelledby="step-1">
+      <div class="cs-card cs-inset-card cs-step">
+        <span class="cs-step__num" aria-hidden="true">1</span>
+        <h2 class="cs-step__title" id="step-1">Reconnect End users</h2>
+        <div class="cs-step__body">
+          <p>For end users, the only way to know the machine was offline was by a grayed out QR code in the upper corner that most users never interacted with. And if they did notice they were offline, there was no reason for them to care, and there was nothing they could do except complain to their office manager.</p>
+          <p>Our new design empowered end users by allowing them to solve the problem within one minute without needing to schedule a service visit at all. Here’s how it works:</p>
+
+          <div class="cs-screens">
+            <figure>
+              <img src="../images/bevi/offline-button.jpg" alt="Bevi touchscreen with a red offline button in the top corner" width="640" height="1024" loading="lazy">
+              <figcaption>Button alerts user of the offline state</figcaption>
+            </figure>
+            <figure>
+              <img src="../images/bevi/offline-speech-bubble.jpg" alt="Bevi touchscreen with a speech bubble explaining that reconnecting lets the provider know when to restock" width="640" height="1024" loading="lazy">
+              <figcaption>Speech bubble communications why users care</figcaption>
+            </figure>
+            <figure>
+              <img src="../images/bevi/offline-popup.jpg" alt="Reconnect Internet popup with a Wifi Picker button" width="640" height="1024" loading="lazy">
+              <figcaption>Popup provides further information</figcaption>
+            </figure>
+            <figure>
+              <img src="../images/bevi/offline-wifi-picker.png" alt="WiFi picker listing available networks" width="640" height="1030" loading="lazy">
+              <figcaption>Wifi picker allows user to reconnect themselves</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="container cs-section cs-section--tight" aria-labelledby="step-2">
+      <div class="cs-card cs-inset-card cs-step">
+        <span class="cs-step__num" aria-hidden="true">2</span>
+        <h2 class="cs-step__title" id="step-2">Notify Technicians</h2>
+        <div class="cs-step__body">
+          <p>We discovered that technicians often didn’t notice when a machine was offline, meaning even when they went to service it, they wouldn’t bother reconnecting it. So we needed to make the offline state more prominent both in the service panel on the machine and on the remote service dashboard.</p>
+          <p>On the machine’s service panel, we utilized the alert system we already had in place and added offline machine as an alert type. This maintained consistency and fit into the system technicians already understood. Every time they serviced a machine, they already checked the machine alerts so this fix fit into their workflow seamlessly.</p>
+
+          <img class="cs-feature-img" src="../images/bevi/machine-alerts.jpg" alt="Machine Alerts panel listing Machine Offline as an alert, with a QR code to a troubleshooting article and a Go to Settings button" width="1800" height="1158" loading="lazy">
+
+          <p>On the remote service dashboard, we took a slightly stronger approach to call attention to the offline machines. Since we already had an offline icon that was being ignored, we realized we needed to emphasize that having offline machines actually made the job of the technicians harder. To do this, we removed unreliable information from the homepage and grayed out unreliable information on the machine page. This called attention to the offline state and communicated the connection between bad data and offline machines.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="container cs-section cs-section--tight" aria-labelledby="step-3">
+      <div class="cs-card cs-inset-card cs-step">
+        <span class="cs-step__num" aria-hidden="true">3</span>
+        <h2 class="cs-step__title" id="step-3">Require connection on Installation</h2>
+        <div class="cs-step__body">
+          <p>Many of the offline machines had simply never been connected to the internet, so I rode along with technicians and watched them do installations. I also reviewed the install process across all our machines and discovered that some machines did not have an installation wizard. By creating a new version of the installation wizard for those machines, and including steps to connect the machine to internet, we could ensure that all machines were connected upon installation. The wizard included simple instructions for connecting to the internet in three different ways. This provided enough flexibility to work for almost any installation and made sure technicians remembered to always connect the machine.</p>
+
+          <div class="cs-screens">
+            <figure>
+              <img src="../images/bevi/install-connect.jpg" alt="Installation wizard step: Connect to Internet, with Ethernet, WiFi and OptConnect options" width="640" height="1034" loading="lazy">
+            </figure>
+            <figure>
+              <img src="../images/bevi/install-ethernet.jpg" alt="Installation wizard step: Connect via Ethernet instructions" width="640" height="1036" loading="lazy">
+            </figure>
+            <figure>
+              <img src="../images/bevi/install-optconnect.jpg" alt="Installation wizard step: Install OptConnect instructions" width="640" height="1028" loading="lazy">
+            </figure>
+            <figure>
+              <img src="../images/bevi/install-confirmation.jpg" alt="Installation wizard dialog asking for the OptConnect serial number" width="640" height="1033" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="container cs-section" aria-labelledby="results-label">
+      <div class="cs-card cs-results">
+        <div class="cs-results__body">
+          <h2 class="eyebrow" id="results-label">Our Results</h2>
+          <p class="lead">These updates reduced offline machines by 55% and improved the user experience for customers and service providers alike. The results meant:</p>
+          <ul class="cs-list">
+            <li>Fewer service visits needed to reconnect</li>
+            <li>Less time with empty flavors and enhancements</li>
+            <li>Clearer communication to service providers</li>
+            <li>Improved tracking and diagnostics for Bevi</li>
+          </ul>
+        </div>
+        <div class="cs-results__media">
+          <img src="../images/bevi/results-machine.avif" alt="Bevi standing water dispenser" width="560" height="540" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <nav class="container cs-pager" aria-label="Case study navigation">
+      <a class="cs-pager__link" href="../#work"><span class="text-link__arrow cs-pager__back" aria-hidden="true">←</span> Back to home</a>
+      <!-- Next project hidden until more case studies exist:
+      <a class="cs-pager__link" href="flux-onboard.html">Next project <span class="text-link__arrow" aria-hidden="true">→</span></a>
+      -->
+    </nav>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container site-footer__inner">
+      <p class="site-footer__name">Isabella Lombino <span aria-hidden="true">&nbsp;|&nbsp;</span> Product Designer</p>
+      <ul class="site-footer__links">
+        <li><a href="https://www.linkedin.com/in/isabella-lombino/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:isalombino@gmail.com">Email</a></li>
+      </ul>
+      <p class="site-footer__copy">©2026 All rights reserved</p>
+    </div>
+  </footer>
+</body>
+</html>

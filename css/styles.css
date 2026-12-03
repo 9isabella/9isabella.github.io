@@ -13,12 +13,15 @@
   /* Fonts */
   --font-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
   --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Nanum Pen Script", "Comic Sans MS", cursive; /* case study step headings */
   --font-weight-regular: 400;
 
   /* Type scale (mobile → desktop) */
   --fs-xl: clamp(3rem, 2.2rem + 3.8vw, 5rem);            /* 48 → 80px */
   --fs-heading: clamp(1.75rem, 1.65rem + 0.5vw, 2rem);    /* 28 → 32px  */
   --fs-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18 → 20px  */
+  --fs-lead: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);  /* 22 → 30px, Jost intro statements */
+  --fs-hand: clamp(1.75rem, 1.1rem + 2.8vw, 3.75rem);     /* 28 → 60px, Nanum Pen Script */
   --lh-xl: 1.2;
   --lh-heading: 1.25;
   --lh-body: 1.45;
@@ -43,6 +46,7 @@
   --header-height: clamp(4rem, 3.25rem + 2.2vw, 5rem); /* 64 → 80px */
   --section-gap: clamp(var(--space-8), 10vw, var(--space-10));
   --card-padding: clamp(var(--space-4), 4vw, 3.625rem); /* 24 → 58px */
+  --content-inset: clamp(0rem, 6vw - 1.5rem, 3.75rem);  /* 0 → 60px, extra indent for case study content */
   --rule-weight: 4px;
   --project-img-max: clamp(18rem, 10rem + 16vw, 28rem);      /* card image height cap: 288 → 448px */
   --project-img-max-fill: clamp(18rem, 10rem + 18vw, 30rem); /* website screenshot: 288 → 480px */
@@ -720,3 +724,277 @@ button:focus-visible {
   transition: color var(--transition);
 }
 .password-dialog__help:hover { color: var(--color-accent); }
+
+/* ==========================================================================
+   Case study pages (work/*.html)
+   ========================================================================== */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.lead {
+  margin-top: var(--space-4);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.cs-card {
+  background: var(--gradient-card);
+  padding: var(--card-padding);
+}
+
+/* Content indented one step in from the page margin (design detail) */
+.cs-inset {
+  padding-inline: var(--content-inset);
+}
+.cs-inset-card {
+  margin-inline: var(--content-inset);
+}
+
+.cs-section {
+  margin-top: var(--space-8);
+}
+.cs-section--tight {
+  margin-top: var(--space-5);
+}
+/* first step card after the approach statement gets a full section gap */
+.cs-section:not(.cs-section--tight) + .cs-section--tight {
+  margin-top: var(--space-8);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+.cs-hero {
+  position: relative;
+  background: #D3E4F8; /* sampled from the banner image, shown while it loads */
+  overflow: hidden;
+}
+.cs-hero__inner {
+  position: relative;
+  padding-top: var(--space-6);
+}
+.cs-hero__text {
+  padding-inline: var(--content-inset);
+  max-width: 48rem;
+}
+.cs-hero__meta {
+  margin-top: var(--space-5);
+}
+.cs-hero__img {
+  display: block;
+  order: 2;
+  width: calc(100% - 2 * var(--page-margin));
+  margin: var(--space-5) auto 0;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: 72% center;
+}
+@media (max-width: 47.99rem) {
+  .cs-hero { display: flex; flex-direction: column; padding-bottom: var(--space-4); }
+  .cs-hero__inner { order: 1; }
+}
+@media (min-width: 48rem) {
+  .cs-hero {
+    min-height: clamp(20rem, 27.5vw, 25rem); /* ~400px at 1440 */
+    display: flex;
+    align-items: center;
+  }
+  .cs-hero__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    aspect-ratio: auto;
+    object-position: right center;
+  }
+  .cs-hero__inner {
+    padding-block: var(--space-6);
+  }
+  .cs-hero__text { max-width: 52rem; }
+}
+
+/* --- The problem: impact icons -------------------------------------------- */
+.cs-problem {
+  padding-block: var(--space-7);
+}
+@media (min-width: 48rem) {
+  .cs-problem { padding-inline: calc(var(--card-padding) + var(--space-2)); }
+}
+
+.cs-impacts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6) var(--space-4);
+  max-width: 64rem;
+  margin: var(--space-7) auto 0;
+  text-align: center;
+}
+.cs-impacts li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.cs-impacts img {
+  height: clamp(7.5rem, 5rem + 6vw, 13.5rem);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (min-width: 56rem) {
+  .cs-impacts { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* --- Numbered steps ------------------------------------------------------- */
+.cs-step {
+  --step-num-size: clamp(2.25rem, 0.75rem + 5vw, 5.25rem); /* 36 → 84px */
+  display: grid;
+  grid-template-columns: var(--step-num-size) minmax(0, 1fr);
+  column-gap: clamp(var(--space-3), 3vw, var(--space-5));
+  align-items: center;
+  padding-block: clamp(var(--space-5), 5vw, var(--space-8));
+}
+@media (min-width: 48rem) {
+  .cs-step { padding-inline: var(--space-7); }
+}
+
+.cs-step__num {
+  display: grid;
+  place-items: center;
+  width: var(--step-num-size);
+  aspect-ratio: 1;
+  background: url("../images/step-circle.svg") center / contain no-repeat;
+  font-family: var(--font-hand);
+  font-size: calc(var(--step-num-size) * 0.9);
+  line-height: 1;
+  padding-top: 0.08em; /* optical centring of the handwritten numerals */
+}
+
+.cs-step__title {
+  font-family: var(--font-hand);
+  font-size: var(--fs-hand);
+  line-height: 1.05;
+}
+
+.cs-step__body {
+  grid-column: 1 / -1;
+  margin-top: var(--space-5);
+  max-width: 57.5rem; /* ~920px, matches design measure */
+}
+@media (min-width: 48rem) {
+  .cs-step__body { grid-column: 2; }
+}
+.cs-step__body > p + p { margin-top: var(--space-5); }
+
+/* Screen sequences (4 phone/tablet screens) */
+.cs-screens {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem);
+  justify-content: center;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+.cs-screens figure { margin: 0; }
+.cs-screens img {
+  width: 100%;
+  border: 2px solid var(--color-text);
+}
+.cs-screens figcaption {
+  margin-top: var(--space-3);
+}
+@media (min-width: 40rem) {
+  .cs-screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+    justify-content: stretch;
+  }
+}
+@media (min-width: 64rem) {
+  .cs-screens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Single large UI screenshot */
+.cs-feature-img {
+  width: 100%;
+  margin-block: var(--space-6);
+  border-radius: 8px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Results -------------------------------------------------------------- */
+.cs-results {
+  display: grid;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.cs-results__body {
+  padding-top: var(--space-4);
+}
+.cs-results__media {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: var(--space-6);
+}
+.cs-results__media img {
+  width: min(100%, 22rem);
+}
+
+.cs-list {
+  margin-top: var(--space-5);
+  padding-left: var(--space-5);
+  list-style: none;
+}
+.cs-list li {
+  position: relative;
+}
+.cs-list li + li { margin-top: var(--space-1); }
+.cs-list li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-4));
+  top: 0.7em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (min-width: 56rem) {
+  .cs-results {
+    grid-template-columns: 3fr 2fr;
+    column-gap: var(--space-6);
+    padding-left: calc(var(--card-padding) + var(--space-2));
+  }
+  .cs-results__body {
+    align-self: center;
+    padding-block: var(--space-8);
+  }
+  .cs-results__media {
+    margin-top: var(--space-7);
+  }
+  .cs-results__media img { width: min(100%, 26rem); }
+}
+
+/* --- Back / next ---------------------------------------------------------- */
+.cs-pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-6);
+}
+.cs-pager__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  transition: color var(--transition);
+}
+@media (min-width: 48rem) {
+  .cs-pager { padding-inline: calc(var(--page-margin) + var(--space-4)); }
+}
+.cs-pager__link:hover { color: var(--color-accent); }
+.cs-pager__link:hover .cs-pager__back { transform: translateX(-4px); }
+.cs-pager__link:hover .text-link__arrow:not(.cs-pager__back) { transform: translateX(4px); }
