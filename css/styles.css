@@ -992,6 +992,13 @@ strong { font-weight: var(--font-weight-medium); } /* pages using it load Jost 5
   list-style: none;
 }
 .cs-screens figure { margin: 0; }
+/* Same height for every screen in a row so the captions line up
+   (source screenshots differ by a few pixels) */
+.cs-screens .cs-shot {
+  aspect-ratio: 5 / 8; /* 640 × 1024 */
+  object-fit: cover;
+  object-position: top;
+}
 @media (min-width: 64rem) {
   .cs-screens { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
